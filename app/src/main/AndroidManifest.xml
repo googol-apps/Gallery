@@ -23,6 +23,13 @@
         or higher if your app targets Android 14 (API level 34) or higher.
     -->
     <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+
+    <queries>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+    </queries>
+
     <!---->
     <application
         android:allowBackup="true"
