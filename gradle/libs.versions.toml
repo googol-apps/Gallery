@@ -1,9 +1,9 @@
 [versions]
-agp = "9.5.1"
-kotlin = "2.4.21"
+agp = "9.5.3"
+kotlin = "2.5.0"
 coil = "3.6.3"
 material_icons = "1.7.8"
-toolkit = "3.12.2-dev"
+toolkit = "3.12.4-dev"
 glance = "1.2.0"
 media3 = "1.11.1"
 
