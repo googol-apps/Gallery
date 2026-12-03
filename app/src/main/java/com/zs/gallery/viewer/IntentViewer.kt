@@ -37,6 +37,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.NonRestartableComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -89,12 +90,18 @@ private fun MediaPlayer(uri: Uri) {
     // Create a PlayerController instance.
     val controller =
         Controller(true, true)
+    val isPlaying by produceState(false) {
+        value = controller.isPlaying // sync immediately
+        controller.onMediaStateChanged.collect {
+            value = controller.isPlaying
+        }
+    }
     // Display the video using PlayerView.
     PlayerView(
         controller,
         Modifier.fillMaxSize(),
         Color.Black,
-        keepScreenOn = true,
+        keepScreenOn = isPlaying,
         useController = true
     )
     val facade = LocalSystemFacade.current
