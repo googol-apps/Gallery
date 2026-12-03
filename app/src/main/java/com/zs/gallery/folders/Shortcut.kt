@@ -39,10 +39,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.zs.compose.foundation.linearGradient
 import com.zs.compose.theme.AppTheme
+import com.zs.compose.theme.ContentAlpha
 import com.zs.compose.theme.Icon
 import com.zs.compose.theme.Surface
 import com.zs.compose.theme.ripple
 import com.zs.compose.theme.text.Label
+import com.zs.gallery.common.compose.shine
 import com.zs.gallery.common.shapes.Folder as FolderShape
 
 
@@ -64,24 +66,15 @@ fun Shortcut(
     modifier: Modifier = Modifier,
 ) = Surface (
     shape = Folder,
-    color = AppTheme.colors.background(4.dp),
+    color = Color.White.copy(if (AppTheme.colors.isLight ) 0.4f else 0.03f),
     // border = BorderStroke(1.dp, AppTheme.colors.onBackground.copy(0.4f)),
-    border = BorderStroke(
-        1.dp,
-        Brush.linearGradient(
-            0.0f  to Color.White.copy(alpha = 0.55f),
-            0.45f to Color.White.copy(alpha = 0.08f),
-            0.55f to Color.Transparent,
-            1.0f  to Color.Black.copy(alpha = 0.15f),
-            angle =  0f
-        )
-    ),
+    border = AppTheme.colors.shine,
     onClick = onClick,
     contentColor = AppTheme.colors.onBackground,
     modifier = modifier,
     content = {
         Column(
-            modifier = Modifier.aspectRatio(1.35f).padding(horizontal = 12.dp, vertical = 8.dp),
+            modifier = Modifier.aspectRatio(1.35f).padding(horizontal = 12.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
             content = {
                 Icon(// Icon at the top
@@ -92,7 +85,7 @@ fun Shortcut(
 
                 Label(// Label at the bottom
                     text = label,
-                    style = AppTheme.typography.title3,
+                    style = AppTheme.typography.label2,
                 )
             }
         )

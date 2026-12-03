@@ -23,10 +23,14 @@ import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.NonRestartableComposable
+import androidx.compose.runtime.annotation.RememberInComposition
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.MeshGradientPainter
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -82,7 +86,7 @@ fun Colors.background(
 ) = Background(
     Modifier.hazeEffect(state = surface) {
         this.blurEnabled = true
-        this.blurRadius =  blurRadius
+        this.blurRadius = blurRadius
         this.backgroundColor = containerColor
         // Disable noise factor on Android versions below 12.
         this.noiseFactor = noiseFactor
@@ -124,6 +128,14 @@ fun rememberAcrylicSurface() = remember(::HazeState)
  */
 fun Modifier.source(surface: HazeState) = hazeSource(state = surface)
 
+private val _shine = Brush.linearGradient(
+    0f to Color.White.copy(0.5f),
+    0.5f to Color.White.copy(0.05f),
+    1f to Color.White.copy(0.2f),
+    start = Offset.Zero,
+    end = Offset.Infinite,
+)
+
 /**
  * Adds a subtle shine effect to components, particularly [Acrylic] ones,
  * mimicking the gleaming edge of glass.
@@ -143,8 +155,58 @@ val Colors.shine
         0.5.dp,
         Gradient(
             listOf(
-                if (isLight) background else Color.Gray.copy(0.24f),
-                if (isLight) background.copy(0.3f) else Color.Gray.copy(0.075f),
+                if (isLight) Color.White else Color.Gray.copy(0.24f),
+                if (isLight) Color.White.copy(0.3f) else Color.Gray.copy(0.075f),
             )
         )
     )
+
+val Colors.ambientBackgroundEffect
+    @RememberInComposition
+    get() = when {
+        isLight -> MeshGradientPainter(3, 3) {
+            val colors = this@ambientBackgroundEffect
+            setVertex(0, 0, Offset(0f, 0f), colors.background(10.dp))
+            setVertex(0, 1, Offset(.33f, 0f), colors.background(5.dp))
+            setVertex(0, 2, Offset(.66f, 0f), colors.background(5.dp))
+            setVertex(0, 3, Offset(1f, 0f), colors.background(10.dp))
+
+            setVertex(1, 0, Offset(0f, .33f), colors.background(5.dp))
+            setVertex(1, 1, Offset(.33f, .33f), colors.background)
+            setVertex(1, 2, Offset(.66f, .33f), colors.background)
+            setVertex(1, 3, Offset(1f, .33f), colors.background(5.dp))
+
+            setVertex(2, 0, Offset(0f, .66f), colors.background(5.dp))
+            setVertex(2, 1, Offset(.33f, .66f), colors.background)
+            setVertex(2, 2, Offset(.66f, .66f), colors.background)
+            setVertex(2, 3, Offset(1f, .66f), colors.background(5.dp))
+
+            setVertex(3, 0, Offset(0f, 1f), colors.background(10.dp))
+            setVertex(3, 1, Offset(.33f, 1f), colors.background(5.dp))
+            setVertex(3, 2, Offset(.66f, 1f), colors.background(5.dp))
+            setVertex(3, 3, Offset(1f, 1f), colors.background(10.dp))
+        }
+
+        else -> MeshGradientPainter(3, 3) {
+            val colors = this@ambientBackgroundEffect
+            setVertex(0, 0, Offset(0f, 0f), colors.background(2.dp))
+            setVertex(0, 1, Offset(.33f, 0f), colors.background(1.dp))
+            setVertex(0, 2, Offset(.66f, 0f), colors.background(1.dp))
+            setVertex(0, 3, Offset(1f, 0f), colors.background(2.dp))
+
+            setVertex(1, 0, Offset(0f, .33f), colors.background(1.dp))
+            setVertex(1, 1, Offset(.33f, .33f), colors.background)
+            setVertex(1, 2, Offset(.66f, .33f), colors.background)
+            setVertex(1, 3, Offset(1f, .33f), colors.background(1.dp))
+
+            setVertex(2, 0, Offset(0f, .66f), colors.background(1.dp))
+            setVertex(2, 1, Offset(.33f, .66f), colors.background)
+            setVertex(2, 2, Offset(.66f, .66f), colors.background)
+            setVertex(2, 3, Offset(1f, .66f), colors.background(1.dp))
+
+            setVertex(3, 0, Offset(0f, 1f), colors.background(2.dp))
+            setVertex(3, 1, Offset(.33f, 1f), colors.background(1.dp))
+            setVertex(3, 2, Offset(.66f, 1f), colors.background(1.dp))
+            setVertex(3, 3, Offset(1f, 1f), colors.background(2.dp))
+        }
+    }

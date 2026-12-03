@@ -47,8 +47,10 @@ import androidx.compose.material.icons.outlined.RemoveCircle
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.paint
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -84,6 +86,7 @@ import com.zs.gallery.common.compose.FloatingLargeTopAppBar
 import com.zs.gallery.common.compose.LocalNavController
 import com.zs.gallery.common.compose.LocalSystemFacade
 import com.zs.gallery.common.compose.OverflowMenu
+import com.zs.gallery.common.compose.ambientBackgroundEffect
 import com.zs.gallery.common.compose.background
 import com.zs.gallery.common.compose.emit
 import com.zs.gallery.common.compose.fadingEdge2
@@ -128,9 +131,11 @@ fun Files(viewState: FilesViewState) {
     val ctx = LocalContext.current
     val navController = LocalNavController.current
 
-
     Scaffold(
         fabPosition = if (compact) FabPosition.Center else FabPosition.End,
+        containerColor = Color.Transparent,
+        contentColor = colors.onBackground,
+        modifier = Modifier.paint(remember(colors) { colors.ambientBackgroundEffect }),
         topBar = {
             val (icon, title) = viewState.meta
             FloatingLargeTopAppBar(

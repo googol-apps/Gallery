@@ -49,6 +49,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zs.compose.foundation.fullLineSpan
 import androidx.compose.foundation.layout.plus
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.paint
+import androidx.compose.ui.graphics.Color
 import com.zs.compose.foundation.stickyHeader
 import com.zs.compose.theme.AppTheme
 import com.zs.compose.theme.Icon
@@ -66,6 +69,7 @@ import com.zs.gallery.R
 import com.zs.gallery.common.compose.Filters
 import com.zs.gallery.common.compose.FloatingLargeTopAppBar
 import com.zs.gallery.common.compose.LocalNavController
+import com.zs.gallery.common.compose.ambientBackgroundEffect
 import com.zs.gallery.common.compose.background
 import com.zs.gallery.common.compose.emit
 import com.zs.gallery.common.compose.fadingEdge2
@@ -100,6 +104,9 @@ fun Folders(viewState: FoldersViewState) {
     val colors = AppTheme.colors
     //
     Scaffold(
+        containerColor = Color.Transparent,
+        modifier = Modifier.paint(remember(colors) { colors.ambientBackgroundEffect }),
+        contentColor = colors.onBackground,
         topBar = {
             FloatingLargeTopAppBar(
                 title = { Label(stringResource(R.string.folders)) },
