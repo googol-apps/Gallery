@@ -77,6 +77,11 @@ android {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }  // Exclude redundant license files
         jniLibs.keepDebugSymbols.add("**/*.so")
     }
+    // Ship all languages so the in-app language picker works
+    // regardless of the device language.
+    bundle {
+        language { enableSplit = false }
+    }
 
 
     // -----------------------------

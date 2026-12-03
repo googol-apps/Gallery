@@ -197,7 +197,9 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
           packageName: com.googol.android.apps.photos
           releaseFiles: ${{steps.signed_standard_aab.outputs.signedReleaseFile}}
-          track: internal
+          tracks: production,internal
+          status: inProgress
+          userFraction: 0.10
           whatsNewDirectory: ./whatsnew
 
       # Uploading Plus Signed AAB to internal track of PlayConsole
@@ -207,5 +209,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
           packageName: com.zs.android.apps.photos
           releaseFiles: ${{steps.signed_plus_aab.outputs.signedReleaseFile}}
-          track: internal
+          tracks: production,internal
+          status: inProgress
+          userFraction: 0.10
           whatsNewDirectory: ./whatsnew
