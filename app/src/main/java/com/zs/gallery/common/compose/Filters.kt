@@ -147,8 +147,8 @@ fun Filters(
 
             // Rest of the chips for selecting filter options
             val colors = ChipDefaults.selectableChipColors(
-                backgroundColor = AppTheme.colors.background(0.5.dp),
-                selectedBackgroundColor = AppTheme.colors.background(2.dp),
+                backgroundColor = AppTheme.colors.background(2.dp),
+                selectedBackgroundColor = AppTheme.colors.background(4.dp),
                 selectedContentColor = AppTheme.colors.accent,
                 selectedLeadingIconColor = AppTheme.colors.accent
             )

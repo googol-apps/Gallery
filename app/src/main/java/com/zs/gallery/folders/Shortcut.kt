@@ -44,6 +44,7 @@ import com.zs.compose.theme.Icon
 import com.zs.compose.theme.Surface
 import com.zs.compose.theme.ripple
 import com.zs.compose.theme.text.Label
+import com.zs.gallery.common.compose.glaze
 import com.zs.gallery.common.compose.shine
 import com.zs.gallery.common.shapes.Folder as FolderShape
 
@@ -66,7 +67,7 @@ fun Shortcut(
     modifier: Modifier = Modifier,
 ) = Surface (
     shape = Folder,
-    color = Color.White.copy(if (AppTheme.colors.isLight ) 0.4f else 0.03f),
+    color = AppTheme.colors.glaze,
     // border = BorderStroke(1.dp, AppTheme.colors.onBackground.copy(0.4f)),
     border = AppTheme.colors.shine,
     onClick = onClick,

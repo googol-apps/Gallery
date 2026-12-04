@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.MeshGradientPainter
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -164,6 +165,7 @@ val Colors.shine
 val Colors.ambientBackgroundEffect
     @RememberInComposition
     get() = when {
+        true -> AmbientAccentPainter(background, accent =accent.copy(if (isLight) 0.1f else 0.03f))
         isLight -> MeshGradientPainter(3, 3) {
             val colors = this@ambientBackgroundEffect
             setVertex(0, 0, Offset(0f, 0f), colors.background(10.dp))
@@ -210,3 +212,24 @@ val Colors.ambientBackgroundEffect
             setVertex(3, 3, Offset(1f, 1f), colors.background(2.dp))
         }
     }
+
+/**
+ * A translucent white fill that mimics a thin glossy layer of glass over the
+ * background, meant to sit behind [shine].
+ *
+ * - In a light theme, it is a fairly visible white veil (40% opacity) so the
+ *   surface stays distinct from a light background.
+ * - In a dark theme, it is almost transparent (3% opacity), just enough to lift
+ *   the surface slightly without washing out the dark background.
+ *
+ * Pair it with [shine] for the full glass look:
+ * ```
+ * Surface(
+ *     shape = Folder,
+ *     color = AppTheme.colors.glaze,
+ *     border = AppTheme.colors.shine,
+ * )
+ * ```
+ */
+val Colors.glaze: Color
+    get() = Color.White.copy(if (isLight) 0.4f else 0.03f)
