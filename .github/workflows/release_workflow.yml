@@ -190,16 +190,6 @@ jobs:
             ${{steps.signed_community_apk.outputs.signedReleaseFile}}
             ${{steps.signed_community_aab.outputs.signedReleaseFile}}
 
-      # Uploading Standard Signed AAB to internal track of PlayConsole
-      - name: Deploy to Play Store (Internal)
-        uses: r0adkll/upload-google-play@v1
-        with:
-          serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
-          packageName: com.googol.android.apps.photos
-          releaseFiles: ${{steps.signed_standard_aab.outputs.signedReleaseFile}}
-          track: internal
-          whatsNewDirectory: ./whatsnew
-
       # Uploading Standard Signed AAB to production 10% track of PlayConsole
       - name: Deploy to Play Store (Production 10%)
         uses: r0adkll/upload-google-play@v1
@@ -207,19 +197,19 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
           packageName: com.googol.android.apps.photos
           releaseFiles: ${{steps.signed_standard_aab.outputs.signedReleaseFile}}
-          track: production
+          tracks: internal,beta
           status: inProgress
           userFraction: 0.10
           whatsNewDirectory: ./whatsnew
 
       # Uploading Plus Signed AAB to internal/prodction track of PlayConsole
-      - name: Deploy to Play Store (Internal)
+      - name: Deploy to Play Store (Internal/prodctio)
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJsonPlainText: ${{ secrets.SERVICE_ACCOUNT_JSON }}
           packageName: com.zs.android.apps.photos
           releaseFiles: ${{steps.signed_plus_aab.outputs.signedReleaseFile}}
-          tracks: production,internal
+          tracks: internal,production
           status: inProgress
           userFraction: 0.10
           whatsNewDirectory: ./whatsnew
