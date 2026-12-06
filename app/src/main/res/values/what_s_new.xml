@@ -4,11 +4,10 @@
     <string name="what_s_new_latest" translatable="false">
         <b>What\'s new</b>
         <font color='grey'>
-            \n <b>In-App Language Selection</b>: Easily switch your preferred app language directly from the settings screen.
-            \n <b>New Language Support</b>: Added full translations for French, Italian, Russian, and Galician.
-            \n <b>Media Viewer Enhancements</b>: Enjoy a smoother media viewing experience with polished crossfade backgrounds and improved display controls.
-            \n <b>Custom ROM Compatibility</b>: Improved app detection and stability on custom ROMs and FOSS setups by preventing false store availability alerts.
-            \n <b>Reliable Background Lock</b>: Fixed an issue where the app would unexpectedly lock when returning after activity recreation.
+            \n <b>Ambient &amp; Glass UI Effects</b>: Enjoy a refreshed visual experience with dynamic ambient background glow and translucent glass styling.
+            \n <b>Smart Screen Awake</b>: Media viewer now automatically keeps the screen awake during video playback and allows timeout when paused.
+            \n <b>Camera Launch Reliability</b>: Fixed camera intent queries to ensure seamless camera launching across all Android versions.
+            \n <b>UI &amp; Styling Refinements</b>: Polished shortcut cards, filter chips, and background depth transitions.
         </font>
     </string>
 </resources>

@@ -1,4 +1,4 @@
-• Introduced an in-app language selector for seamless locale switching.
-• Added full translation support for Galician, French, Italian, and Russian.
-• Refined media viewer crossfade effects and system bar hiding behavior.
-• Fixed background timestamp preservation to prevent unexpected app locking and improved reliability on custom ROMs.
+• Added dynamic ambient background and glass UI styling for a sleeker visual experience.
+• Smart screen timeout control: automatically keeps the screen awake during video playback.
+• Improved external camera launcher compatibility across Android versions.
+• Refined shortcut cards, filter chips, and screen layout depth styling.
